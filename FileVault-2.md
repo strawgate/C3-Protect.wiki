@@ -51,3 +51,7 @@ The first one provides general information from the encryption prove and configu
 The final step to enabling FileVault encryption is to action **Fixlet: Invoke - FileVault 2 Encrypt System Volume - Mac**
 
 This will cause the next user to login or logout to enable FileVault. They will become the **super user** for the endpoint, a recovery key will be generated, and the endpoint will begin the encryption process.
+
+## Warnings
+
+A small number of warning fixlets are available in the C3-Protect site for potential configuration issues. If you see these relevant in your environment please carefully consider the description of the fixlet and take appropriate action.
