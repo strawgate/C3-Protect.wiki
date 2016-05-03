@@ -48,3 +48,7 @@ You can also apply them more frequently for newly provisioned machines and less 
 Once the pre-requisites are met (TPM is enabled in Hardware and Software) you can enable Bitlocker on the endpoint by actioning **Fixlet: Invoke - Bitlocker Encrypt System Volume - Windows** against endpoints you wish to encrypt.
 
 Once encryption has started, and after the Recovery Password Probe has run again, the recovery key will be available to BigFix administrators.
+
+## Warnings
+
+A small number of warning fixlets are available in the C3-Protect site for potential configuration issues. If you see these relevant in your environment please carefully consider the description of the fixlet and take appropriate action.
