@@ -21,7 +21,7 @@ Before continuing we will cover some caveats with this particular implementation
 
 1. By default the invoke encryption fixlet will make the next user to login the **super user** for FileVault encryption.
 1. A personal recovery key will be used to enable encryption on the endpoint instead of an organizational key.
-1. **The personal key will be stored on the encrypted disk.** This is not as secure as *not* storing the key on the endpoint but given that the disk it is on is encrypted and the recovery key is only readable by root is a reasonable compromise to allow recovery by the administrator.
+1. **The personal key will be stored on the encrypted disk.** This is the default behavior of Bitlocker on Windows but in full disclosure this is not as secure as *not* storing the key on the endpoint but given that the disk it is on is encrypted and the recovery key is only readable by root is a reasonable compromise to allow recovery by the administrator.
 1. Users of Mavericks or newer will be given 10 logins to enable FileVault before it is enforced for their endpoint.
 
 ## Implementation
