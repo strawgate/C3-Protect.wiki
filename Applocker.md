@@ -10,12 +10,6 @@ To implement Applocker using C3 Protect you must follow the following steps:
 1. Adjust policies as necessary
 1. Deploy Applocker in Enforcement Mode
 
-##C3-Protect Implementation Caveats
-
-Applocker policy can generally be bypassed by a malicious administrator. Applocker policies are not intended to completely prevent users or administrators from launching applications. In general, a purposeful administrator can do whatever they would like to a system. Applocker helps prevent accidental application/installation launch by administrators and regular unapproved application launches by users.
-
-Once example of a way an administrator can bypass Applocker is to move the executable in question into the Windows or Program Files directory.
-
 ## Implementation
 
 ### Enable the Applocker Analyses
@@ -64,6 +58,11 @@ Once you feel comfortable with the rule set and what the warnings being thrown o
 
 The rules fixlets themselves do not enable enforcement, only when combined with an Applocker Method fixlet is an enforcement mechanism defined. When you make your own fixlets for deploying rules you should make sure to delete the enforcement key from the XML used. If you do not you will see undefined behavior when merging applocker rules.
 
+## Implementation Caveats
+
+Applocker policy can generally be bypassed by a malicious administrator. Applocker policies are not intended to completely prevent users or administrators from launching applications. In general, a purposeful administrator can do whatever they would like to a system. Applocker helps prevent accidental application/installation launch by administrators and regular unapproved application launches by users.
+
+Once example of a way an administrator can bypass Applocker is to move the executable in question into the Windows or Program Files directory.
 ## Warnings
 
 A small number of warning fixlets are available in the C3-Protect site for potential configuration issues. If you see these relevant in your environment please carefully consider the description of the fixlet and take appropriate action.
