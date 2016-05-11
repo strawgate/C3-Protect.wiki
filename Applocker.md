@@ -36,6 +36,7 @@ Recommended usage of the policies is to create a baseline with the following sec
  1. Config - Applocker Rules - Allow Everyone to run Installed Scripts - Windows
  1. Config - Applocker Rules - Allow Everyone to run Signed Installers - Windows
  1. Config - Applocker Rules - Allow Everyone to run Cached Installers - Windows
+ 1. Config - Applocker Rules - Allow Everyone to run Signed AppX - Windows
 1. Logs
  1. Config - Applocker Log - AppX Deployment Max Size - 20mb - Windows
  1. Config - Applocker Log - AppX Execution Max Size - 20mb - Windows
