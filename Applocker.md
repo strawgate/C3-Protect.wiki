@@ -33,7 +33,7 @@ Recommended usage of the policies is to create a baseline with the following sec
 1. Service Enablement
  1. Config - Applocker Application Identity Service - Automatic Start - Windows
 1. Reset Rules
- 1. Config - Applocker Rules - Reset - Windows : **Expand and uncheck Baseline will be relevant on applicable computers where this component is relevant**
+ 1. Config - Applocker Rules - Reset - Windows : **Do not check Baseline will be relevant on applicable computers where this component is relevant**
 1. Enforcement
  1. Config - Applocker Method - Audit AppX,EXE,MSI,Script - Windows
 1. Rules
