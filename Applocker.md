@@ -28,7 +28,7 @@ The following analyses in the C3 Protect site should be enabled:
 
 ### Decide which Applocker Policies to include as default
 
-Recommended usage of the policies is to create a baseline with the following sections and fixlets:
+Recommended usage of the policies is to create a baseline with the following sections and Fixlets [(Click here for what an enforced baseline would look like)](https://raw.githubusercontent.com/strawgate/C3-Protect/master/Documentation/Baseline.png):
 
 1. Service Enablement
  1. Config - Applocker Application Identity Service - Automatic Start - Windows
