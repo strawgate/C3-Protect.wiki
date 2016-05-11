@@ -44,7 +44,7 @@ Recommended usage of the policies is to create a baseline with the following sec
 
 ### Deploy Applocker in Audit Mode
 
-Action your new baseline against the devices you wish to enable Applocker on.
+Assuming your baseline contains, "Config - Applocker Method - Audit AppX,EXE,MSI,Script - Windows" then the baseline will enable Applocker in Audit Mode. Action your new baseline against the devices you wish to enable Applocker on.
 
 ### Adjust policies as necessary
 
