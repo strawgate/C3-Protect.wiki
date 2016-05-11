@@ -10,7 +10,7 @@ To implement Applocker using C3 Protect you should follow these steps (Outlined 
 
 ## Implementation Steps
 
-##### Enable the Applocker Analyses
+#### Enable the Applocker Analyses
 
 The following analyses in the C3 Protect site should be enabled:
 
@@ -18,7 +18,7 @@ The following analyses in the C3 Protect site should be enabled:
 * Whitelisting - Applocker - Logs - Windows
 * Whitelisting - Applocker - Configuration - Windows
 
-##### Decide which Applocker Policies to include as default
+#### Decide which Applocker Policies to include as default
 
 Recommended usage of the policies is to create a baseline with the following sections and Fixlets [(Click here for what an enforced baseline would look like)](https://raw.githubusercontent.com/strawgate/C3-Protect/master/Documentation/Baseline.png):
 
@@ -41,15 +41,15 @@ Recommended usage of the policies is to create a baseline with the following sec
  1. Config - Applocker Log - EXE/DLL Max Size - 20mb - Windows
  1. Config - Applocker Log - MSI/Script Max Size - 20mb - Windows
 
-##### Deploy Applocker in Audit Mode
+#### Deploy Applocker in Audit Mode
 
 Assuming your baseline contains, "Config - Applocker Method - Audit AppX,EXE,MSI,Script - Windows" then the baseline will enable Applocker in Audit Mode. Action your new baseline against the devices you wish to enable Applocker on.
 
-##### Adjust policies as necessary
+#### Adjust policies as necessary
 
 Review the results of the Analysis, "Whitelisting - Applocker - Logs - Windows" to identify executables that are not being allowed but should be and create new rule sets to allow them. Add those rules to your baseline and start this process again.
 
-##### Deploy Applocker in Enforcement Mode
+#### Deploy Applocker in Enforcement Mode
 
 Once you feel comfortable with the rule set and what the warnings being thrown on the endpoints you can swap the audit fixlet for the, "Config - Applocker Method - Enforce AppX,EXE,MSI,Script - Windows" and re-deploy the baseline. This will reset the ruleset on all of the endpoints with the new enforced ruleset.
 
