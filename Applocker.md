@@ -1,8 +1,6 @@
-## Overview
-
 Applocker is the Application Whitelisting technology developed by Microsoft and embedded in every recent enterprise release of the Windows Operating System.
 
-To implement Applocker using C3 Protect you must follow the following steps:
+To implement Applocker using C3 Protect you should follow these steps (Outlined in detail below):
 
 1. Enable the Applocker Analyses
 1. Select Applocker Policies to include
