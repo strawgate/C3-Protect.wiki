@@ -5,10 +5,10 @@ Applocker is the Application Whitelisting technology developed by Microsoft and 
 To implement Applocker using C3 Protect you must follow the following steps:
 
 1. Enable the Applocker Analyses
-1. Decide which Applocker Policies to include as default
-1. Deploy Applocker in Audit Mode
+1. Select Applocker Policies to include
+1. Deploy Applocker in Audit Mode (Log but don't Enforce)
 1. Adjust policies as necessary
-1. Deploy Applocker in Enforcement Mode
+1. Deploy Applocker in Enforcement Mode (Log and Enforce)
 
 ## Implementation
 
@@ -44,7 +44,7 @@ Recommended usage of the policies is to create a baseline with the following sec
 
 ### Deploy Applocker in Audit Mode
 
-Action the baseline against the devices you wish to enable Applocker on:
+Action your new baseline against the devices you wish to enable Applocker on.
 
 ### Adjust policies as necessary
 
