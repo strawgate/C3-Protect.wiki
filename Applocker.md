@@ -20,21 +20,21 @@ The following analyses in the C3 Protect site should be enabled:
 
 #### Decide which Applocker Policies to include as default
 
-Recommended usage of the policies is to create a baseline with the following sections and Fixlets [(Click here for what an enforced baseline would look like)](https://raw.githubusercontent.com/strawgate/C3-Protect/master/Documentation/Baseline.png):
+Recommended usage of the policies is to create a baseline with the following sections and Fixlets
 
 1. Service Enablement
  1. Config - Applocker Application Identity Service - Automatic Start - Windows
-1. Reset Rules
- 1. Config - Applocker Rules - Reset - Windows : **Do not check Baseline will be relevant on applicable computers where this component is relevant**
 1. Enforcement
- 1. Config - Applocker Method - Audit AppX,EXE,MSI,Script - Windows
+ 1. Config - Cache Applocker Method - Audit All - Windows
 1. Rules
- 1. Config - Applocker Rules - Allow Everyone to run Installed Executables - Windows
- 1. Config - Applocker Rules - Allow Everyone to run Signed Executables - Windows
- 1. Config - Applocker Rules - Allow Everyone to run Installed Scripts - Windows
- 1. Config - Applocker Rules - Allow Everyone to run Signed Installers - Windows
- 1. Config - Applocker Rules - Allow Everyone to run Cached Installers - Windows
- 1. Config - Applocker Rules - Allow Everyone to run Signed AppX - Windows
+ 1. Config - Cache Applocker Rules - Allow Everyone to run Installed Executables - Windows
+ 1. Config - Cache Applocker Rules - Allow Everyone to run Signed Executables - Windows
+ 1. Config - Cache Applocker Rules - Allow Everyone to run Installed Scripts - Windows
+ 1. Config - Cache Applocker Rules - Allow Everyone to run Signed Installers - Windows
+ 1. Config - Cache Applocker Rules - Allow Everyone to run Cached Installers - Windows
+ 1. Config - Cache Applocker Rules - Allow Everyone to run Signed AppX - Windows
+1. Invocation
+ 1. Invoke - Commit Cached Applocker Rules - Windows
 1. Logs
  1. Config - Applocker Log - AppX Deployment Max Size - 20mb - Windows
  1. Config - Applocker Log - AppX Execution Max Size - 20mb - Windows
@@ -43,15 +43,21 @@ Recommended usage of the policies is to create a baseline with the following sec
 
 #### Deploy Applocker in Audit Mode
 
-Assuming your baseline contains, "Config - Applocker Method - Audit AppX,EXE,MSI,Script - Windows" then the baseline will enable Applocker in Audit Mode. Action your new baseline against the devices you wish to enable Applocker on.
+Assuming your baseline contains, "Config - Cache Applocker Method - Audit All - Windows" then the baseline will enable Applocker in Audit Mode. Action your new baseline against the devices you wish to enable Applocker on.
 
 #### Adjust policies as necessary
 
 Review the results of the Analysis, "Whitelisting - Applocker - Logs - Windows" to identify executables that are not being allowed but should be and create new rule sets to allow them. Add those rules to your baseline and start this process again.
 
+You can easily make rules in your local group policy and then use a script in this repository under Helpers: https://github.com/strawgate/C3-Protect/blob/master/Helpers/Applocker/Generate%20Applocker%20Cache%20Rules.ps1 to turn those local rules into Fixlets you can use in BigFix!
+
+#### Removing Rules
+
+Because we are building a local cache of rules, to remove a rule you must delete the cached rule. You can do this dynamically by GUID or by file name. To force a refresh of the policy simply include a delete of the "Effective.xml" file in "__Global\Applocker". This will cause the "Invoke - Commit Cached Applocker Rules - Windows" fixlet to be relevant again and will cause an update of Applocker Rules.
+
 #### Deploy Applocker in Enforcement Mode
 
-Once you feel comfortable with the rule set and what the warnings being thrown on the endpoints you can swap the audit fixlet for the, "Config - Applocker Method - Enforce AppX,EXE,MSI,Script - Windows" and re-deploy the baseline. This will reset the ruleset on all of the endpoints with the new enforced ruleset.
+Once you feel comfortable with the rule set and what the warnings being thrown on the endpoints you can swap the audit fixlet for the, "Config - Cache Applocker Method - Enforce All - Windows" and re-deploy the baseline. This will reset the ruleset on all of the endpoints with the new enforced ruleset.
 
 ## Notes
 
