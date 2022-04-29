@@ -9,7 +9,7 @@ To implement Bitlocker using C3 Protect you must follow the following steps:
 * Enable Bitlocker Probes Policy Action
 * Push Bitlocker Encryption to Endpoints
 
-##C3-Protect Implementation Caveats
+## C3-Protect Implementation Caveats
 
 * Bitlocker with only the TPM + Recovery Key is **not** the most secure implementation of BitLocker. Though it is the most user friendly implementation. Consider implementing other key protectors for privileged workstations (pin, fob, etc).
 * A personal recovery key will be used to enable encryption on the endpoint. The personal key will be stored on the encrypted disk. This key is trivially available via both Powershell and WMI so the key existing in n system/admin only directory on an encrypted disk is not of concern given that any administrator of the endpoint can dump the recovery key.
@@ -42,6 +42,8 @@ Action the following Fixlets as policy actions:
 These should be actioned to reapply whenever relevant waiting whatever time span you consider to be an acceptable age of the data regarding Bitlocker. The system impact for these fixlets is minimal so applying daily is fine.
 
 You can also apply them more frequently for newly provisioned machines and less frequently for existing machines (a machines encryption status is most likely to change within the first couple of days of being provisioned)
+
+Logs for enabling Bitlocker are automatically uploaded via Upload Manager to the root server. Normally here: `C:\Program Files (x86)\BigFix Enterprise\BES Server\UploadManagerData` they will be in folders based on the BigFix computer ID.
 
 ### Push Bitlocker Encryption to Endpoints
 
