@@ -7,7 +7,7 @@ The steps to begin using the Windows Credential Leak content is to:
 1. Action the Credential Probe Fixlet (no passwords ever viewed or stored by the fixlet) as a policy action
 1. Enable the Windows Credentials Analysis
 
-##Implementation
+## Implementation
 
 ### Action the Credential Probe Fixlet
 
